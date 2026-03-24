@@ -27,11 +27,11 @@ spec:
             - name: VITE_KEYCLOAK_URL
               value: "http://localhost/keycloak"
             - name: VITE_API_URL
-              value: "http://react-app.local"     
+              value: "http://localhost/kong"     
       volumes:
         - name: app-config-volume
           configMap:
-            name:  app-config
+            name:  appi-config
             items:
               - key: config.json
                 path: config.json

@@ -12,7 +12,7 @@ mysql:
     repository: bitnamilegacy/mysql
     tag: "8.0.37-debian-12-r2"
   auth:
-    rootPassword: ""
+    rootPassword: "root"
     database: "my_database"
   persistence:
     enabled: true
@@ -401,11 +401,4 @@ kong:
                   name: "{{ include \"common.names.fullname\" $ }}"
                   port:
                     name: http-admin
-
-dataservice:
-  fullnameOverride: "data-service"
-  image:
-    repository: ion21/data-service
-    tag: "23.03.2026.15.38.36"
-    pullPolicy: IfNotPresent
 

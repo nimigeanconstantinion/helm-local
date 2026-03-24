@@ -188,7 +188,3 @@ kong:
     extraRules: []
 
   #Command image
-command:
-  repository: ion21/data-service
-  tag: "23.03.2026.15.38.36"
-  pullPolicy: IfNotPresent

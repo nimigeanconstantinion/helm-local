@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: app-config
+  name: appi-config
   namespace: {{ .Release.Namespace }} # Aceasta este varianta sigură
 data:
   config.json: |   # <-- Asigură-te că NU are spații în plus în față sau tab-uri
     {
-      "VITE_API_URL": "http://react-app.local/ui",
-      "VITE_KEYCLOAK_URL":"http://keycloak.local",
-      "VITE_KEYCLOAK_SECRET": "Xbn5JQ71nFt8wD5Gk5HVD2Qcmng899k4"
+      "VITE_API_URL": "http://localhost/kong",
+      "VITE_KEYCLOAK_URL":"http://localhost/keycloak",
+      "VITE_KEYCLOAK_SECRET": "53oWGVs5A9YuJVqJhzwy2Jz7YEgCshn7"
     }

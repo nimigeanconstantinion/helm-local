@@ -2,7 +2,7 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: client-ingress
-  namespace: local
+  namespace: {{ .Release.Namespace }}
   annotations:
     # Am șters configuration-snippet-ul care cauza eroarea
     # Putem adăuga asta dacă vrem să forțăm trailing slash fără snippet:

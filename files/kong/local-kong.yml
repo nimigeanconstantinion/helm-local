@@ -8,44 +8,28 @@ _transform: true
 # - http://localhost/kong/consumer/api/messages
 
 services:
-  - name: testing-app-publisher-local
-    url: http://host.docker.internal:8091
-  - name: testing-app-consumer-local
-    url: http://host.docker.internal:8082
+  - name: data-service
+    url: http://data-service:8081/api/v1
+  - name: import-service
+    url: http://import-service:8082/api/v1
   
 
 routes:
-  - name: testing-app-publisher-local-route
-    service: testing-app-publisher-local
-    protocols:
-      - http
-      - https
-    paths:
-      - /publisher/api/messages
-    strip_path: false
-  - name: testing-app-consumer-local-route
-    service: testing-app-consumer-local
-    protocols:
-      - http
-      - https
-    paths:
-      - /consumer/api/messages
-    strip_path: false
-  - name: command-route
-    service: command-service
-    protocols:
-      - http
-      - https
-    paths:
-      - /command
-    strip_path: false
-  - name: query-route
-    service: query-service
+  - name: import-service-route
+    service: import-service
     protocols:
       - http
       - https
     paths:
       - /query
+    strip_path: true
+  - name: data-service-route
+    service: data-service
+    protocols:
+      - http
+      - https
+    paths:
+      - /command
     strip_path: false
 
 
