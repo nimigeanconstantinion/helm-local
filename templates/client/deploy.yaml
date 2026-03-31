@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: client-container
-          image: ion21/client-microserv-vite:10.03.2026.12.27.57
+          image: ion21/client-microserv-vite:30.03.2026.08.51.25
           ports:
             - containerPort: 3000
           volumeMounts:

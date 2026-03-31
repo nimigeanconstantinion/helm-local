@@ -8,5 +8,5 @@ data:
     {
       "VITE_API_URL": "http://localhost/kong",
       "VITE_KEYCLOAK_URL":"http://localhost/keycloak",
-      "VITE_KEYCLOAK_SECRET": "53oWGVs5A9YuJVqJhzwy2Jz7YEgCshn7"
+      "VITE_KEYCLOAK_SECRET": "rGAOJMONZw1cr0waxUsKzVEUruUdXZOp"
     }

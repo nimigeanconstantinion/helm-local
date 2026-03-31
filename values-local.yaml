@@ -80,6 +80,8 @@ kibana:
     pathType: "Prefix"
     annotations:
       nginx.ingress.kubernetes.io/x-forwarded-prefix: "/kibana"
+  persistence:
+    enabled: false    
 
 keycloak:
   httpRelativePath: "/keycloak"

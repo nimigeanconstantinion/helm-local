@@ -15,19 +15,31 @@ spec:
     spec:
       containers:
         - name: data-service
-          image: ion21/data-service:23.03.2026.18.20.14
+          image: ion21/data-service:31.03.2026.17.32.44
           imagePullPolicy: IfNotPresent
           env:
             - name: SPRING_PROFILES_ACTIVE
               value: "helm"
-            - name: SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI
-              value: "http://keycloak.local/realms/rsk"
+            - name: APP_CORS_ALLOWED_ORIGINS
+              value: "http://react-app.local,http://localhost/konga,http://localhost:3000"
+
+            # - name: SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI
+            #   value: "http://localhost/keycloak/realms/rsk"
+            # 🔐 URL-ul INTERN confirmat (pentru descărcarea cheilor)
             - name: SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI
-              value: "http://keycloak:8080/realms/rsk/protocol/openid-connect/certs"
+              value: "http://local-ms-keycloak.local-namespace.svc.cluster.local/keycloak/realms/rsk/protocol/openid-connect/certs"
             - name: APP_SECURITY_EXPECTED_ISSUER
-              value: "http://keycloak.local/realms/rsk"
+              value: "http://localhost/keycloak/realms/rsk"
             - name: ADDITIONAL_CORS_ORIGIN
-              value: "http://client,http://keycloak:8080,http://localhost/:5000,http://register-service,http://register-service:8088,http://keycloak.local"
+              value: "http://localhost/kong,http://react-app.local,http://localhost/keycloak"
+            - name: SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_AUDIENCES_VALIDATOR
+              value: "false"
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: "testing-app-kafka:9092"
+            - name: APP_ELK_LOGSTASH_HOST
+              value: "local-ms-logstash"
+
+
           ports:
             - containerPort: 8081
 ---

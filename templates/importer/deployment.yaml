@@ -15,12 +15,28 @@ spec:
     spec:
       containers:
         - name: import-service
-          image: ion21/import-service:24.03.2026.09.01.44
+          image: ion21/import-service:26.03.2026.20.15.38
           env:
             - name: SPRING_PROFILES_ACTIVE
               value: "helm"
             - name: APP_CORS_ALLOWED_ORIGINS
-              value: "http://react-app.local,http://localhost:3000"
+              value: "http://react-app.local,http://localhost/konga,http://localhost:3000"
+
+            # - name: SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI
+            #   value: "http://localhost/keycloak/realms/rsk"
+            # 🔐 URL-ul INTERN confirmat (pentru descărcarea cheilor)
+            - name: SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI
+              value: "http://local-ms-keycloak.local-namespace.svc.cluster.local/keycloak/realms/rsk/protocol/openid-connect/certs"
+            - name: APP_SECURITY_EXPECTED_ISSUER
+              value: "http://localhost/keycloak/realms/rsk"
+            - name: ADDITIONAL_CORS_ORIGIN
+              value: "http://localhost/kong,http://react-app.local,http://localhost/keycloak"
+            - name: SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_AUDIENCES_VALIDATOR
+              value: "false"
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: "testing-app-kafka:9092"
+
+
           ports:
             - containerPort: 8082
 ---

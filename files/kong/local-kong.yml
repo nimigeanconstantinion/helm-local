@@ -22,7 +22,7 @@ routes:
       - https
     paths:
       - /query
-    strip_path: true
+    strip_path: false
   - name: data-service-route
     service: data-service
     protocols:
