@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: data-service
-          image: ion21/data-service:31.03.2026.17.32.44
+          image: ion21/data-service:02.04.2026.05.22.30
           imagePullPolicy: IfNotPresent
           env:
             - name: SPRING_PROFILES_ACTIVE
@@ -36,10 +36,10 @@ spec:
               value: "false"
             - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
               value: "testing-app-kafka:9092"
-            - name: APP_ELK_LOGSTASH_HOST
+            - name: APP_ELK_LOGSTASH-HOST  # Corespunde cu app.elk.logstash-host
               value: "local-ms-logstash"
-
-
+            - name: APP_ELK_LOGSTASH-PORT  # Corespunde cu app.elk.logstash-port
+              value: "5044"                # Folosește portul intern, nu NodePort!
           ports:
             - containerPort: 8081
 ---
